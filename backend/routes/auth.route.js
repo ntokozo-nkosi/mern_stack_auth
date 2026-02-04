@@ -56,7 +56,7 @@ router.post("/login", async (req, res) => {
         }
 
         // generate a json web token
-        const token = await jwt.sign({_id: user._id}, "secretkey", {expiresIn: "45m"})
+        const token = await jwt.sign({_id: user._id}, process.env.JWT_SECRET || "secretkey", {expiresIn: "45m"})
 
         // send a response 
         res.cookie("access_token",token, {httpOnly: true})

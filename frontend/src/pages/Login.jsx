@@ -5,20 +5,21 @@ export default function Login(){
     const handleSubmit = async (event) => {
         event.preventDefault()
         try {
-            const response = await axios.post("http://localhost:5000/api/auth/login",
+            const apiUrl = import.meta.env.VITE_API_URL || "/api"
+            const response = await axios.post(`${apiUrl}/auth/login`,
                 {
                     username: event.target.username.value,
                     password: event.target.password.value,
                 }, {
                     withCredentials: true,
                 })
-            
+
             const {success} = response.data
 
             if (success) {
                 window.location = "/"
             }
-            
+
         } catch (e) {
             alert(e.response.data.message)
         }

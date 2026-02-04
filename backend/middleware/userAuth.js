@@ -9,7 +9,7 @@ const authenticate = async (req,res,next) => {
             return res.status(401).json({message: "unauthorised", success: false})
         }
 
-        jwt.verify(token, "secretkey", async (err, user) => {
+        jwt.verify(token, process.env.JWT_SECRET || "secretkey", async (err, user) => {
             if (err) {
                 return res.json({message: "unauthorised", success: false})
             }

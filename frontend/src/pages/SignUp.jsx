@@ -6,23 +6,24 @@ export default function SignUp(){
     const handleSubmit = async (event) => {
         event.preventDefault()
         try {
-            const response = await axios.post("http://localhost:5000/api/auth/signup",
+            const apiUrl = import.meta.env.VITE_API_URL || "/api"
+            const response = await axios.post(`${apiUrl}/auth/signup`,
                 {
                     username: event.target.username.value,
                     email: event.target.email.value,
                     password: event.target.password.value,
                 })
-            
+
             const {success} = response.data
 
             if (success) {
                 navigate("/login")
             }
-            
+
         } catch (e) {
             alert(e.response.data.message)
         }
-        
+
     }
 
     return (
